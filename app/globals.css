@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark "screening room" palette: near-black, a cool detector-trace cyan and one violet highlight. */
+:root {
+  --paper: 9 11 16;
+  --surface: 20 24 33;
+  --ink: 238 242 246;
+  --muted: 156 168 180;
+  --line: 44 52 66;
+  --accent: 70 205 230;
+  --highlight: 150 130 255;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; }
+
+.rail { scrollbar-width: none; scroll-snap-type: x proximity; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+/* Hero chromatogram draws itself once on load. */
+.trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.4,0,.2,1) .4s forwards; }
+.peak { opacity: 0; animation: fade .8s ease 2.4s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+.role-swap { animation: swap .5s ease both; }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: swap .8s ease both; }
+
+
+/* Animated character: gentle sway and a blink every few seconds. */
+.figure-sway { transform-origin: 50% 100%; animation: figsway 6s ease-in-out infinite; }
+@keyframes figsway { 0%, 100% { transform: rotate(-.5deg); } 50% { transform: rotate(.5deg); } }
+.blink-frame { opacity: 0; animation: blinkon 4.6s infinite; }
+@keyframes blinkon { 0%, 93%, 100% { opacity: 0; } 95%, 97% { opacity: 1; } }
+
+dialog::backdrop { background: rgb(0 0 0 / .75); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .figure-sway, .blink-frame { animation: none; }
+  .trace, .peak, .role-swap, .rise { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}
